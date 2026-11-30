@@ -1,0 +1,57 @@
+common:
+  tags:
+    - adc
+    - drivers
+  depends_on: adc
+  platform_allow:
+    - ensemble_e8_dk/ae822fa0e5597ls0/rtss_he
+    - ensemble_e8_dk/ae822fa0e5597ls0/rtss_hp
+  integration_platforms:
+    - ensemble_e8_dk/ae822fa0e5597ls0/rtss_he
+    - ensemble_e8_dk/ae822fa0e5597ls0/rtss_hp
+  timeout: 600
+tests:
+  drivers.adc.alif: {}
+  drivers.adc.alif.scan:
+    extra_configs:
+      - CONFIG_ADC_ALIF_SEQUENCER_SCAN=y
+  drivers.adc.alif.fast:
+    extra_args:
+      - EXTRA_DTC_OVERLAY_FILE=overlays/fast.overlay
+    extra_configs:
+      - CONFIG_ADC_ALIF_SEQUENCER_SCAN=y
+  drivers.adc.alif.slow:
+    extra_args:
+      - EXTRA_DTC_OVERLAY_FILE=overlays/slow.overlay
+    extra_configs:
+      - CONFIG_TEST_ADC_ALIF_OVERSAMPLING=2
+      - CONFIG_TEST_ADC_ALIF_EXTRA_BITS=2
+  drivers.adc.alif.oversampling:
+    extra_configs:
+      - CONFIG_TEST_ADC_ALIF_OVERSAMPLING=8
+      - CONFIG_TEST_ADC_ALIF_EXTRA_BITS=8
+  drivers.adc.alif.pm:
+    extra_configs:
+      - CONFIG_PM_DEVICE=y
+  drivers.adc.alif.sync:
+    extra_configs:
+      - CONFIG_ADC_ASYNC=n
+  drivers.adc.alif.threshold:
+    extra_configs:
+      - CONFIG_ADC_ALIF_THRESHOLD=y
+      - CONFIG_PM_DEVICE=y
+  drivers.adc.alif.throughput:
+    extra_configs:
+      - CONFIG_TEST_ADC_ALIF_REGS=n
+      - CONFIG_TEST_ADC_ALIF_IO=n
+      - CONFIG_TEST_ADC_ALIF_MULTI=n
+      - CONFIG_TEST_ADC_ALIF_IRQ=n
+      - CONFIG_TEST_ADC_ALIF_THROUGHPUT=y
+  drivers.adc.alif.throughput.scan:
+    extra_configs:
+      - CONFIG_TEST_ADC_ALIF_REGS=n
+      - CONFIG_TEST_ADC_ALIF_IO=n
+      - CONFIG_TEST_ADC_ALIF_MULTI=n
+      - CONFIG_TEST_ADC_ALIF_IRQ=n
+      - CONFIG_TEST_ADC_ALIF_THROUGHPUT=y
+      - CONFIG_ADC_ALIF_SEQUENCER_SCAN=y

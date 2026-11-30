@@ -1,0 +1,30 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 Analog Devices, Inc.
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Slowest settings: slowest conversion clock and comparator bias, longest
+ * sample pulse, lowest ADC24 output rate and bias current.
+ */
+
+&adc0 {
+	clock-div = <16>;
+	sample-width = <32>;
+	comparator-bias = <0>;
+};
+
+&adc1 {
+	clock-div = <16>;
+	sample-width = <32>;
+	comparator-bias = <0>;
+};
+
+&adc2 {
+	clock-div = <16>;
+	sample-width = <32>;
+	comparator-bias = <0>;
+};
+
+&adc24 {
+	clock-div = <16>;
+	output-rate = <1000>;
+};

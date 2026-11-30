@@ -1,0 +1,30 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 Analog Devices, Inc.
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Fastest settings: fastest conversion clock and comparator bias, short
+ * sample pulse, highest ADC24 output rate and bias current.
+ */
+
+&adc0 {
+	clock-div = <2>;
+	sample-width = <4>;
+	comparator-bias = <3>;
+};
+
+&adc1 {
+	clock-div = <2>;
+	sample-width = <4>;
+	comparator-bias = <3>;
+};
+
+&adc2 {
+	clock-div = <2>;
+	sample-width = <4>;
+	comparator-bias = <3>;
+};
+
+&adc24 {
+	clock-div = <2>;
+	output-rate = <16000>;
+};

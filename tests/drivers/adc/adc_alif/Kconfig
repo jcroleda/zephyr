@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+source "Kconfig.zephyr"
+
+config TEST_ADC_ALIF_REGS
+	bool "Register map suite"
+	default y
+
+config TEST_ADC_ALIF_IO
+	bool "Input and error case suite"
+	default y
+
+config TEST_ADC_ALIF_MULTI
+	bool "Multiple input suite"
+	default y
+
+config TEST_ADC_ALIF_IRQ
+	bool "Interrupt suite"
+	default y
+
+config TEST_ADC_ALIF_THROUGHPUT
+	bool "Throughput suite"
+	help
+	  Measure the result rates of single-channel and all-channel reads on
+	  every ADC.
+
+config TEST_ADC_ALIF_THROUGHPUT_MS
+	int "Duration of each throughput measurement in milliseconds"
+	default 1000
+	depends on TEST_ADC_ALIF_THROUGHPUT
+
+config TEST_ADC_ALIF_OVERSAMPLING
+	int "Oversampling of the reads"
+	range 0 8
+	default 0
+	help
+	  Oversampling of the reads of the suites: each result sums 2^n
+	  conversions.
+
+config TEST_ADC_ALIF_EXTRA_BITS
+	int "Resolution of the reads beyond the conversion width"
+	range 0 TEST_ADC_ALIF_OVERSAMPLING
+	default 0
+	help
+	  Resolution of the reads of the suites, in bits above the 12 bits of an
+	  ADC12 conversion or the 24 bits of an ADC24 conversion.

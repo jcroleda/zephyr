@@ -1,4 +1,4 @@
-# Copyright (c) 2025 Alif Semiconductor
+# Copyright (c) 2025 Alif Semiconductor, 2026 Analog Devices, Inc.
 #
 # SPDX-License-Identifier: Apache-2.0
 
@@ -11,6 +11,7 @@ toolchain:
   - zephyr
 supported:
   - flash
+  - adc
   - gpio
   - i2c
   - i3c
