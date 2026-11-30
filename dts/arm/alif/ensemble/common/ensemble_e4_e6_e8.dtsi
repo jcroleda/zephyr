@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright Alif Semiconductor
+ * SPDX-FileCopyrightText: Copyright Alif Semiconductor, 2026 Analog Devices Inc.
  * SPDX-License-Identifier: Apache-2.0
  */
 
@@ -184,6 +184,30 @@
 			#size-cells = <1>;
 			erase-block-size = <4096>;
 			write-block-size = <16>;
+		};
+	};
+
+	/*
+	 * Function blocks holding analog control registers that the ADC, DAC
+	 * and comparator blocks share.
+	 */
+
+	/*
+	 * ANA: VBAT analog control. VBAT_ANA_REG2 enables the analog
+	 * peripheral LDO (LDO-5) and the precision bandgap, and also holds
+	 * oscillator, digital LDO and PMU bandgap settings. Its LPCMP and
+	 * BOR/BOD fields are also reached through the LPCMP and BOR_BOD blocks.
+	 */
+	ana: ana@1a60a000 {
+		compatible = "alif,ensemble-ana-regulator";
+		reg = <0x1a60a000 0x1000>;
+
+		/* Analog peripheral LDO (LDO-5), VDD_ANA */
+		ana_ldo5: ldo5 {
+		};
+
+		/* Precision bandgap of the analog peripherals */
+		ana_bandgap: bandgap {
 		};
 	};
 };
