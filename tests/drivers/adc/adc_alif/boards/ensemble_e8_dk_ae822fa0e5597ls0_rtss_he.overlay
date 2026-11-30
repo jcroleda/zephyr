@@ -1,0 +1,16 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Analog Devices Inc.
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * The inputs of the RTSS-HP overlay, without P1_0 and P1_1 (ADC121 IN2 and
+ * IN3): they carry UART2, the RTSS-HE console. The suites skip these inputs.
+ */
+
+#include "ensemble_e8_dk_ae822fa0e5597ls0_rtss_hp.overlay"
+
+&adc1_default {
+	group0 {
+		pinmux = <PIN_P0_6__ANA_S6>, <PIN_P0_7__ANA_S7>, <PIN_P1_2__ANA_S10>,
+			 <PIN_P1_3__ANA_S11>;
+	};
+};

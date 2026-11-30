@@ -1,0 +1,83 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Analog Devices Inc.
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * All ADC inputs of the Ensemble E8 DevKit (ANA_S0 to ANA_S17):
+ * ADC120 IN0-5 on P0_0-P0_5, ADC121 IN0-5 on P0_6, P0_7 and P1_0-P1_3,
+ * ADC122 IN0-5 on P1_4-P1_7, P2_0 and P2_1. ADC24 pair n is P0_n (+) and
+ * P0_(n+4) (-). The potentiometer drives P0_7 (ADC121 IN1).
+ *
+ * P0_3 is pulled up, so that ADC24 pair 3, the ADC24 steady channel, has a
+ * defined input. It is in the ADC120 group too, which may be applied last.
+ */
+
+&pinctrl {
+	adc0_default: adc0_default {
+		group0 {
+			pinmux = <PIN_P0_0__ANA_S0>, <PIN_P0_1__ANA_S1>, <PIN_P0_2__ANA_S2>,
+				 <PIN_P0_4__ANA_S4>, <PIN_P0_5__ANA_S5>;
+			input-enable;
+		};
+
+		group1 {
+			pinmux = <PIN_P0_3__ANA_S3>;
+			input-enable;
+			bias-pull-up;
+		};
+	};
+
+	adc1_default: adc1_default {
+		group0 {
+			pinmux = <PIN_P0_6__ANA_S6>, <PIN_P0_7__ANA_S7>, <PIN_P1_0__ANA_S8>,
+				 <PIN_P1_1__ANA_S9>, <PIN_P1_2__ANA_S10>, <PIN_P1_3__ANA_S11>;
+			input-enable;
+		};
+	};
+
+	adc2_default: adc2_default {
+		group0 {
+			pinmux = <PIN_P1_4__ANA_S12>, <PIN_P1_5__ANA_S13>, <PIN_P1_6__ANA_S14>,
+				 <PIN_P1_7__ANA_S15>, <PIN_P2_0__ANA_S16>, <PIN_P2_1__ANA_S17>;
+			input-enable;
+		};
+	};
+
+	adc24_default: adc24_default {
+		group0 {
+			pinmux = <PIN_P0_0__ANA_S0>, <PIN_P0_1__ANA_S1>, <PIN_P0_2__ANA_S2>,
+				 <PIN_P0_4__ANA_S4>, <PIN_P0_5__ANA_S5>, <PIN_P0_6__ANA_S6>,
+				 <PIN_P0_7__ANA_S7>;
+			input-enable;
+		};
+
+		group1 {
+			pinmux = <PIN_P0_3__ANA_S3>;
+			input-enable;
+			bias-pull-up;
+		};
+	};
+};
+
+&adc0 {
+	pinctrl-0 = <&adc0_default>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+&adc1 {
+	pinctrl-0 = <&adc1_default>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+&adc2 {
+	pinctrl-0 = <&adc2_default>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+&adc24 {
+	pinctrl-0 = <&adc24_default>;
+	pinctrl-names = "default";
+	status = "okay";
+};

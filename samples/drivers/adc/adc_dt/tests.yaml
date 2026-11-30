@@ -71,6 +71,8 @@ tests:
       - raytac_an54lv_db_15/nrf54l15/cpuapp
       - frdm_mcxl255/mcxl255/cpu0
       - kit_psc3m6_eval/psc3m6ges3ahq1
+      - ensemble_e8_dk/ae822fa0e5597ls0/rtss_he
+      - ensemble_e8_dk/ae822fa0e5597ls0/rtss_hp
     integration_platforms:
       - nucleo_l073rz
       - nrf52840dk/nrf52840

@@ -1,5 +1,6 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 Infineon Technologies AG,
 # SPDX-FileCopyrightText: or an affiliate of Infineon Technologies AG. All rights reserved.
+# SPDX-FileCopyrightText: Copyright (c) 2026 Analog Devices Inc.
 #
 # SPDX-License-Identifier: Apache-2.0
 
@@ -8,5 +9,5 @@ source "Kconfig.zephyr"
 config TEST_ADC_ERROR_CASES_RESOLUTION
 	int
 	default 12 if SOC_FAMILY_SILABS_S2 || SOC_FAMILY_SILABS_S3 || SOC_SERIES_PSC3 || \
-		SOC_SERIES_IT51XXX
+		SOC_SERIES_IT51XXX || SOC_FAMILY_ENSEMBLE
 	default 10
