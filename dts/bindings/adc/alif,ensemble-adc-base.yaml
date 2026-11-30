@@ -1,0 +1,67 @@
+# SPDX-FileCopyrightText: Copyright Alif Semiconductor, 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+include: [adc-controller.yaml, pinctrl-device.yaml]
+
+properties:
+  reg:
+    required: true
+
+  vdd-ana-supply:
+    type: phandle
+    required: true
+    description: |
+      Regulator of the analog peripheral LDO (LDO-5), whose output VDD_ANA
+      supplies the converter.
+
+  bandgap-supply:
+    type: phandle
+    required: true
+    description: |
+      Regulator of the precision bandgap of the analog peripherals.
+
+  vref-supply:
+    type: phandle
+    required: true
+    description: |
+      Regulator of the ADC_VREF internal reference buffer, which drives
+      the VREF_P reference pin.
+
+  alif,cmp0:
+    type: phandle
+    required: true
+    description: |
+      CMP0 comparator node (alif,ensemble-cmp), through which the driver
+      trims LDO-5 to 1.8 V and the bandgap to 1.2 V.
+
+  interrupts:
+    required: true
+
+  interrupt-names:
+    required: true
+    description: |
+      Interrupts, in this order: "done0" (averaged sample ready), "done1"
+      (all samples taken), "cmpa" and "cmpb" (comparator thresholds).
+
+  clocks:
+    required: true
+
+  clock-names:
+    required: true
+    description: |
+      Each instance takes two clocks through its gate in ADC_CTRL:
+      - adc_clk: PERIPH_CLK, the conversion clock before the clock-div
+        divider. It must be listed first, as it has to run before the ADC
+        gate is enabled.
+      - pclk: the ADC gate, which also passes SYST_PCLK, the register and
+        sample pulse clock.
+
+  "#io-channel-cells":
+    const: 1
+
+  clock-div:
+    type: int
+    default: 2
+    enum: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    description: |
+      Divider applied to PERIPH_CLK (160 MHz) to give the conversion clock.

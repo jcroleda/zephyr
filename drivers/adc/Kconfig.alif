@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+config ADC_ALIF
+	bool "Alif Ensemble ADC12 and ADC24 driver"
+	default y
+	depends on DT_HAS_ALIF_ENSEMBLE_ADC12_ENABLED || DT_HAS_ALIF_ENSEMBLE_ADC24_ENABLED
+	depends on COMPARATOR_ALIF_CMP
+	select REGULATOR
+	select PINCTRL
+	help
+	  Enable the driver for the ADC12 and ADC24 converters of the Alif
+	  Ensemble SoCs.
+
+config ADC_ALIF_SEQUENCER_SCAN
+	bool "Convert channel sequences with the hardware sequencer"
+	depends on ADC_ALIF
+	help
+	  Convert a sequence of two or more channels in one pass of the
+	  hardware sequencer, with no restart of the converter between the
+	  channels. This applies when all channels of the sequence share their
+	  differential mode, gain and acquisition time; other sequences are
+	  converted one channel at a time. Each sampling takes one extra
+	  averaged conversion, as the converter completes the result in
+	  progress when it is stopped.
+
+config ADC_ALIF_THRESHOLD
+	bool "Threshold comparators"
+	depends on ADC_ALIF
+	help
+	  Enable the threshold comparators A and B of the ADCs, through the API
+	  of zephyr/drivers/adc/adc_alif_threshold.h. While a comparator is
+	  enabled, its ADC converts one channel continuously.

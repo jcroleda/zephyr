@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: Copyright Alif Semiconductor, 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+title: Alif Ensemble ADC24
+
+description: |
+  24-bit sigma-delta ADC of the Alif Ensemble SoCs, with four differential
+  input pairs (channels 0 to 3). Every channel must be configured as
+  differential.
+
+  The programmable gain amplifier is selected through zephyr,gain:
+  ADC_GAIN_1 to ADC_GAIN_128 in powers of two (0 dB to 42 dB).
+
+  Each result is the sum of 2^oversampling conversions, shifted right to
+  the resolution of the sequence: up to 24 bits plus the oversampling.
+
+compatible: "alif,ensemble-adc24"
+
+include: alif,ensemble-adc-base.yaml
+
+properties:
+  output-rate:
+    type: int
+    default: 1000
+    enum: [1000, 2000, 4000, 8000, 16000]
+    description: Output data rate in samples per second.
+
+io-channel-cells:
+  - input

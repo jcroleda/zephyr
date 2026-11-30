@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: Copyright Alif Semiconductor, 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+title: Alif Ensemble ADC12
+
+description: |
+  12-bit successive approximation ADC of the Alif Ensemble SoCs, with six
+  single-ended inputs (channels 0 to 5) or three differential input pairs
+  (channels 0 to 2). On ADC120 and ADC122, single-ended channel 6 is the
+  on-chip temperature sensor. The reference is the internal 1.8 V ADC
+  reference.
+
+  Differential channels can use the programmable gain amplifier at 12 dB,
+  selected with zephyr,gain = "ADC_GAIN_4". ADC_GAIN_1 bypasses the
+  amplifier. Single-ended channels support ADC_GAIN_1 only.
+
+  Each result is the sum of 2^oversampling conversions, shifted right to
+  the resolution of the sequence: up to 12 bits plus the oversampling.
+  The converter sums at least two conversions, so with no oversampling a
+  result is the average of two.
+
+compatible: "alif,ensemble-adc12"
+
+include: alif,ensemble-adc-base.yaml
+
+properties:
+  sample-width:
+    type: int
+    default: 16
+    enum: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
+           25, 26, 27, 28, 29, 30, 31, 32]
+    description: |
+      Default width of the ADC12 sample signal in SYST_PCLK cycles, used by
+      channels whose zephyr,acquisition-time is ADC_ACQ_TIME_DEFAULT. Any
+      other zephyr,acquisition-time value replaces it for that channel.
+      The sample signal must last at least 1.5 periods of the conversion
+      clock: at least 1.5 * clock-div * f(SYST_PCLK) / f(PERIPH_CLK) cycles.
+
+  comparator-bias:
+    type: int
+    default: 2
+    enum: [0, 1, 2, 3]
+    description: |
+      Comparator bias, which sets the maximum sampling rate:
+      0: 0.5 MS/s, 1: 1 MS/s, 2: 2.5 MS/s, 3: 5 MS/s.
+
+  temperature-sensor:
+    type: boolean
+    description: |
+      Single-ended channel 6 is connected to the on-chip temperature sensor.
+      Without this property, channel 6 is not connected and cannot be set up.
+
+io-channel-cells:
+  - input
