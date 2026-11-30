@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+title: Alif Ensemble high-speed comparator (CMP)
+
+description: |
+  High-speed analog comparator of the Alif Ensemble SoCs. CMP0 also holds
+  CMP_COMP_REG2, with settings shared by the analog blocks: the analog
+  peripheral LDO (LDO-5) and precision bandgap trims, the DAC12 reference
+  and the DAC6 controls.
+
+compatible: "alif,ensemble-cmp"
+
+include: base.yaml
+
+properties:
+  reg:
+    required: true
+
+  clocks:
+    required: true
+    description: |
+      The CMP gate in CMP_CTRL, which clocks the register interface.
+
+  ldo-5-mv:
+    type: int
+    enum: [1600, 1620, 1640, 1660, 1680, 1700, 1720, 1740, 1760, 1780, 1800]
+    default: 1760
+    description: |
+      Output voltage of the analog peripheral LDO (LDO-5), VDD_ANA, in
+      millivolts. Used on CMP0, the instance with CMP_COMP_REG2.
+
+      The default differs from the HRM default of 1800 mV: it is the trim
+      that the Alif Ensemble CMSIS DFP writes, ANA_PERIPH_LDO_CONT in
+      Alif_CMSIS/Include/config/analog_config.h of
+      https://github.com/alifsemi/alif_ensemble-cmsis-dfp.
+
+  bandgap-calibration-mv:
+    type: int
+    enum: [1140, 1146, 1152, 1158, 1164, 1170, 1176, 1182, 1188, 1194, 1200]
+    default: 1188
+    description: |
+      Calibrated voltage of the analog peripheral precision bandgap, in
+      millivolts. Used on CMP0, the instance with CMP_COMP_REG2.
+
+      The default differs from the HRM default of 1200 mV: it is the trim
+      that the Alif Ensemble CMSIS DFP writes, ANA_PERIPH_BG_CONT in
+      Alif_CMSIS/Include/config/analog_config.h of
+      https://github.com/alifsemi/alif_ensemble-cmsis-dfp.
