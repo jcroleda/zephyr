@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Analog Devices Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+title: Alif Ensemble high-speed comparator (CMP)
+
+description: |
+  High-speed analog comparator of the Alif Ensemble SoCs. CMP0 also holds
+  CMP_COMP_REG2, with settings shared by the analog blocks: the analog
+  peripheral LDO (LDO-5) and precision bandgap trims, the DAC12 reference
+  and the DAC6 controls.
+
+compatible: "alif,ensemble-cmp"
+
+include: base.yaml
+
+properties:
+  reg:
+    required: true
+
+  clocks:
+    required: true
+    description: |
+      The CMP gate in CMP_CTRL, which clocks the register interface.
