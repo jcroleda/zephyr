@@ -168,3 +168,6 @@ tests:
       - nano_ch57x/ch570
       - nano_ch57x/ch572
     min_ram: 10
+  drivers.comparator.build.alif_cmp:
+    platform_allow:
+      - ensemble_e8_dk/ae822fa0e5597ls0/rtss_hp
