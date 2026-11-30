@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025 Alif Semiconductor
+ * Copyright (c) 2025 Alif Semiconductor, 2026 Analog Devices Inc.
  *
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -101,6 +101,11 @@
 /** UART control register offset in CLKCTL_PER_SLV */
 #define ALIF_UART_CTRL_REG		0x08U
 
+/** ADC control register offset in CLKCTL_PER_SLV */
+#define ALIF_ADC_CTRL_REG		0x30U
+/** Comparator control register offset in CLKCTL_PER_SLV */
+#define ALIF_CMP_CTRL_REG		0x38U
+
 /** I2C0 control register offset in CLKCTL_PER_SLV */
 #define ALIF_I2C0_CTRL_REG		0x50U
 /** I2C1 control register offset in CLKCTL_PER_SLV */
@@ -174,6 +179,45 @@
 
 /** SPI0 to SPI3 clock sourced from system HCLK */
 #define ALIF_SPI_SYST_HCLK          ALIF_CLK_CFG_FIXED(ALIF_PARENT_CLK_SYST_HCLK)
+
+/** @} */
+
+/**
+ * @name ADC and comparator clocks
+ *
+ * Each ADC takes two clocks: SYST_PCLK for its registers and sample pulse,
+ * and PERIPH_CLK (160 MHz), divided in the ADC, for the conversion. Both pass
+ * through the instance gate in ADC_CTRL, whose identifiers report the
+ * SYST_PCLK rate. PERIPH_CLK is gated in the CGU clock enable register; it
+ * must run whenever an ADC gate is enabled, or ADC register accesses lock up
+ * the bus. The CGU gate also gates PERIPH_CLK for the other peripherals it
+ * feeds.
+ *
+ * The analog reference and LDO trim register sits in comparator CMP0, which
+ * is clocked by the CMP0 gate.
+ *
+ * @{
+ */
+
+/** ADC conversion clock, PERIPH_CLK */
+#define ALIF_ADC_PERIPH_CLK         \
+	ALIF_CLK_CFG(CGU, CLK_ENA, 20U, 1U, 0U, 0U, 0U, ALIF_PARENT_CLK_PERIPH)
+
+/** ADC12 instance 0 clock sourced from system PCLK */
+#define ALIF_ADC0_SYST_PCLK         \
+	ALIF_CLK_CFG(CLKCTL_PER_SLV, ADC_CTRL, 0U, 1U, 0U, 0U, 0U, ALIF_PARENT_CLK_SYST_PCLK)
+/** ADC12 instance 1 clock sourced from system PCLK */
+#define ALIF_ADC1_SYST_PCLK         \
+	ALIF_CLK_CFG(CLKCTL_PER_SLV, ADC_CTRL, 4U, 1U, 0U, 0U, 0U, ALIF_PARENT_CLK_SYST_PCLK)
+/** ADC12 instance 2 clock sourced from system PCLK */
+#define ALIF_ADC2_SYST_PCLK         \
+	ALIF_CLK_CFG(CLKCTL_PER_SLV, ADC_CTRL, 8U, 1U, 0U, 0U, 0U, ALIF_PARENT_CLK_SYST_PCLK)
+/** ADC24 clock sourced from system PCLK */
+#define ALIF_ADC24_SYST_PCLK        \
+	ALIF_CLK_CFG(CLKCTL_PER_SLV, ADC_CTRL, 12U, 1U, 0U, 0U, 0U, ALIF_PARENT_CLK_SYST_PCLK)
+/** Comparator CMP0 clock sourced from system PCLK */
+#define ALIF_CMP0_SYST_PCLK         \
+	ALIF_CLK_CFG(CLKCTL_PER_SLV, CMP_CTRL, 0U, 1U, 0U, 0U, 0U, ALIF_PARENT_CLK_SYST_PCLK)
 
 /** @} */
 
