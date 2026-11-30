@@ -210,6 +210,12 @@
 		ana_bandgap: bandgap {
 		};
 	};
+
+	/* ADC_VREF: internal reference buffer, which drives VREF_P */
+	adc_vref: adc-vref@4902b000 {
+		compatible = "alif,ensemble-adc-vref";
+		reg = <0x4902b000 0x1000>;
+	};
 };
 
 /* These devices carry the full eight pin wide LPGPIO. */
