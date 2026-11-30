@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+config REGULATOR_ALIF_ANA
+	bool "Alif Ensemble ANA regulator driver"
+	default y
+	depends on DT_HAS_ALIF_ENSEMBLE_ANA_REGULATOR_ENABLED
+	help
+	  Enable the driver for the regulators of the ANA register block of
+	  the Alif Ensemble SoCs: the analog peripheral LDO (LDO-5) and the
+	  precision bandgap.
+
+config REGULATOR_ALIF_ANA_INIT_PRIORITY
+	int "Alif Ensemble ANA regulator init priority"
+	default KERNEL_INIT_PRIORITY_DEVICE
+	depends on REGULATOR_ALIF_ANA
+	help
+	  Init priority for the Alif Ensemble ANA regulator driver. It must
+	  not be later than the analog peripheral drivers that use the
+	  regulators.

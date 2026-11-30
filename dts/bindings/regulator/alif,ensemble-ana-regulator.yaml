@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+title: Alif Ensemble ANA block regulators
+
+description: |
+  Regulators enabled through the ANA (VBAT analog control) register block
+  of the Alif Ensemble SoCs. Each child node describes one regulator, and
+  the driver recognizes the children by node name:
+
+  - ldo5: the analog peripheral LDO (LDO-5), whose output VDD_ANA supplies
+    the ADC, DAC and comparator blocks. VBAT_ANA_REG2[23]
+    ANA_PERIPH_LDO_EN enables it.
+  - bandgap: the precision bandgap of the analog peripherals.
+    VBAT_ANA_REG2[22] ANA_PERIPH_BG_ENA enables it.
+
+  The output trims of both are in CMP0 CMP_COMP_REG2, not in this block.
+  VBAT_ANA_REG2 also holds the LPCMP, oscillator, digital LDO and PMU
+  bandgap settings, which the driver preserves.
+
+compatible: "alif,ensemble-ana-regulator"
+
+include: base.yaml
+
+properties:
+  reg:
+    required: true
+
+child-binding:
+  include:
+    - name: regulator.yaml
+      property-allowlist:
+        - regulator-name
+        - regulator-always-on
+        - regulator-boot-on
+
+examples:
+  - |
+    ana@1a60a000 {
+      compatible = "alif,ensemble-ana-regulator";
+      reg = <0x1a60a000 0x1000>;
+
+      ldo5 {
+      };
+
+      bandgap {
+      };
+    };
