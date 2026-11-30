@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Analog Devices Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+config COMPARATOR_ALIF_CMP
+	bool "Alif Ensemble CMP driver"
+	default y
+	depends on DT_HAS_ALIF_ENSEMBLE_CMP_ENABLED
+	help
+	  Enable the driver for the high-speed comparators (CMP) of the Alif
+	  Ensemble SoCs. It implements the analog peripheral LDO and bandgap
+	  trims in CMP0, which the ADC driver uses. The comparator API is not
+	  implemented.
