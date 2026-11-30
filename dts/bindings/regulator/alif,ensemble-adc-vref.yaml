@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+title: Alif Ensemble ADC internal reference buffer (ADC_VREF)
+
+description: |
+  Internal reference buffer of the Alif Ensemble SoCs, which drives the
+  VREF_P reference pin of the ADC12 and ADC24 converters. ADC_VREF_REG[15]
+  ADC_VREF_BUF_EN enables it. It must stay off when an external reference
+  is connected to VREF_P.
+
+compatible: "alif,ensemble-adc-vref"
+
+include:
+  - name: base.yaml
+  - name: regulator.yaml
+    property-allowlist:
+      - regulator-name
+      - regulator-always-on
+      - regulator-boot-on
+
+properties:
+  reg:
+    required: true
+
+examples:
+  - |
+    adc-vref@4902b000 {
+      compatible = "alif,ensemble-adc-vref";
+      reg = <0x4902b000 0x1000>;
+    };
