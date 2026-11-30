@@ -10,3 +10,7 @@
 &ana_bandgap {
 	status = "okay";
 };
+
+&adc_vref {
+	status = "okay";
+};
