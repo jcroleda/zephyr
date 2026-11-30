@@ -211,6 +211,16 @@
 		};
 	};
 
+	/*
+	 * CMP0: high-speed comparator 0. CMP_COMP_REG2 also holds the LDO-5
+	 * and bandgap trims, the DAC12 reference and the DAC6 controls.
+	 */
+	cmp0: cmp@49023000 {
+		compatible = "alif,ensemble-cmp";
+		reg = <0x49023000 0x1000>;
+		clocks = <&clockctrl ALIF_CMP0_SYST_PCLK>;
+	};
+
 	/* ADC_VREF: internal reference buffer, which drives VREF_P */
 	adc_vref: adc-vref@4902b000 {
 		compatible = "alif,ensemble-adc-vref";
