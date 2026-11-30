@@ -1,0 +1,12 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 Analog Devices, Inc.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+&ana_ldo5 {
+	status = "okay";
+};
+
+&ana_bandgap {
+	status = "okay";
+};
