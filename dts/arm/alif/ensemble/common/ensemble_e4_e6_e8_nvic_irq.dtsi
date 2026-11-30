@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright Alif Semiconductor
+ * SPDX-FileCopyrightText: Copyright Alif Semiconductor, 2026 Analog Devices Inc.
  * SPDX-License-Identifier: Apache-2.0
  */
 
@@ -132,4 +132,40 @@
 &eth {
 	interrupt-parent = <&nvic>;
 	interrupts = <148 0>;
+};
+
+&adc0 {
+	interrupt-parent = <&nvic>;
+	interrupts = <151 0>,
+		     <154 0>,
+		     <157 0>,
+		     <160 0>;
+	interrupt-names = "done0", "done1", "cmpa", "cmpb";
+};
+
+&adc1 {
+	interrupt-parent = <&nvic>;
+	interrupts = <152 0>,
+		     <155 0>,
+		     <158 0>,
+		     <161 0>;
+	interrupt-names = "done0", "done1", "cmpa", "cmpb";
+};
+
+&adc2 {
+	interrupt-parent = <&nvic>;
+	interrupts = <153 0>,
+		     <156 0>,
+		     <159 0>,
+		     <162 0>;
+	interrupt-names = "done0", "done1", "cmpa", "cmpb";
+};
+
+&adc24 {
+	interrupt-parent = <&nvic>;
+	interrupts = <163 0>,
+		     <164 0>,
+		     <165 0>,
+		     <166 0>;
+	interrupt-names = "done0", "done1", "cmpa", "cmpb";
 };

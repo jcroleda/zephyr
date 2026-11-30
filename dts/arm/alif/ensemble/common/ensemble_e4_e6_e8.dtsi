@@ -226,6 +226,72 @@
 		compatible = "alif,ensemble-adc-vref";
 		reg = <0x4902b000 0x1000>;
 	};
+
+	adc0: adc@49020000 {
+		compatible = "alif,ensemble-adc12";
+		reg = <0x49020000 0x1000>;
+		clocks = <&clockctrl ALIF_ADC_PERIPH_CLK>,
+			 <&clockctrl ALIF_ADC0_SYST_PCLK>;
+		clock-names = "adc_clk", "pclk";
+		vdd-ana-supply = <&ana_ldo5>;
+		bandgap-supply = <&ana_bandgap>;
+		vref-supply = <&adc_vref>;
+		alif,cmp0 = <&cmp0>;
+		temperature-sensor;
+		#io-channel-cells = <1>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		status = "disabled";
+	};
+
+	adc1: adc@49021000 {
+		compatible = "alif,ensemble-adc12";
+		reg = <0x49021000 0x1000>;
+		clocks = <&clockctrl ALIF_ADC_PERIPH_CLK>,
+			 <&clockctrl ALIF_ADC1_SYST_PCLK>;
+		clock-names = "adc_clk", "pclk";
+		vdd-ana-supply = <&ana_ldo5>;
+		bandgap-supply = <&ana_bandgap>;
+		vref-supply = <&adc_vref>;
+		alif,cmp0 = <&cmp0>;
+		#io-channel-cells = <1>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		status = "disabled";
+	};
+
+	adc2: adc@49022000 {
+		compatible = "alif,ensemble-adc12";
+		reg = <0x49022000 0x1000>;
+		clocks = <&clockctrl ALIF_ADC_PERIPH_CLK>,
+			 <&clockctrl ALIF_ADC2_SYST_PCLK>;
+		clock-names = "adc_clk", "pclk";
+		vdd-ana-supply = <&ana_ldo5>;
+		bandgap-supply = <&ana_bandgap>;
+		vref-supply = <&adc_vref>;
+		alif,cmp0 = <&cmp0>;
+		temperature-sensor;
+		#io-channel-cells = <1>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		status = "disabled";
+	};
+
+	adc24: adc@49027000 {
+		compatible = "alif,ensemble-adc24";
+		reg = <0x49027000 0x1000>;
+		clocks = <&clockctrl ALIF_ADC_PERIPH_CLK>,
+			 <&clockctrl ALIF_ADC24_SYST_PCLK>;
+		clock-names = "adc_clk", "pclk";
+		vdd-ana-supply = <&ana_ldo5>;
+		bandgap-supply = <&ana_bandgap>;
+		vref-supply = <&adc_vref>;
+		alif,cmp0 = <&cmp0>;
+		#io-channel-cells = <1>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		status = "disabled";
+	};
 };
 
 /* These devices carry the full eight pin wide LPGPIO. */
