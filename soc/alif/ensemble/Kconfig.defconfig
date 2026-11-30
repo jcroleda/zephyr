@@ -24,6 +24,10 @@ config CLOCK_CONTROL
 configdefault CACHE_MANAGEMENT
 	default y
 
+# The ADC driver trims the analog LDO and bandgap through the CMP driver
+configdefault COMPARATOR
+	default y if DT_HAS_ALIF_ENSEMBLE_ADC12_ENABLED || DT_HAS_ALIF_ENSEMBLE_ADC24_ENABLED
+
 configdefault I2C_DW_IC_CLK_FREQ_OPTIMIZATION
 	default y
 
