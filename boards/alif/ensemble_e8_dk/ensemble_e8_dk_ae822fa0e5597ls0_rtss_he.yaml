@@ -12,6 +12,7 @@ toolchain:
 supported:
   - crc
   - flash
+  - adc
   - gpio
   - i2c
   - i3c
