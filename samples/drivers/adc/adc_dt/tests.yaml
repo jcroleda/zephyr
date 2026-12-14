@@ -75,6 +75,8 @@ tests:
       - kit_psc3m5_evk/psc3m5fds2afq1
       - flipper_zero
       - mimxrt2660_evk/mimxrt2663/cm85
+      - ensemble_e8_dk/ae822fa0e5597ls0/rtss_he
+      - ensemble_e8_dk/ae822fa0e5597ls0/rtss_hp
     integration_platforms:
       - nucleo_l073rz
       - nrf52840dk/nrf52840
