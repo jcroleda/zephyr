@@ -1,0 +1,27 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 Analog Devices, Inc.
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * ADC121 input 0 (P0_6, click board AN pin), single-ended.
+ */
+
+/ {
+	aliases {
+		adc = &adc1;
+	};
+};
+
+&pinctrl {
+	adc1_default: adc1_default {
+		group0 {
+			pinmux = <PIN_P0_6__ANA_S6>;
+			input-enable;
+		};
+	};
+};
+
+&adc1 {
+	pinctrl-0 = <&adc1_default>;
+	pinctrl-names = "default";
+	status = "okay";
+};
